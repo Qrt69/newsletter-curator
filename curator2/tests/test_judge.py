@@ -51,3 +51,14 @@ def test_prompt_explains_each_category(cfg):
     assert "ai_tool: a finished AI product" in text and "NOT a model itself" in text
     assert "coding_tool: an AI assistant for people who write and read code" in text
     assert "vibe_coding_tool: a tool where you describe an app in plain words" in text
+
+
+def test_short_text_never_cuts_mid_word():
+    from curator2.judge import short_text
+    s = "Eerste zin met inhoud. " * 40
+    out = short_text(s, 100)
+    assert out.endswith(".") and len(out) <= 100
+    long_word_text = "woord " * 200
+    out = short_text(long_word_text.strip(), 100)
+    assert out.endswith("…") and "woord…" in out
+    assert short_text("kort") == "kort"

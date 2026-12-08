@@ -71,7 +71,8 @@ subject. Answer in JSON with:
 - adds: "ja" if the new article contains real information that the earlier ones do \
 not (new facts, own tests, benchmarks, a different angle with substance); "nee" if it \
 mostly repeats them.
-- what_nl: one short Dutch sentence: what it adds, or "niets nieuws"."""
+- what_nl: one or two short Dutch sentences (at most 50 words): what it adds, or \
+"niets nieuws"."""
 
 NOVELTY_USER = """Subject: {topic}
 
@@ -141,6 +142,20 @@ def _safe(s) -> str:
     return " ".join(str(s or "").encode("utf-8", "replace").decode("utf-8").split())
 
 
+def short_text(s: str, limit: int = 600) -> str:
+    """
+    Keep a text readable when it must be shortened: cut after the last full sentence
+    that fits, or else at the last space with an ellipsis. Never in the middle of a word.
+    """
+    if len(s) <= limit:
+        return s
+    part = s[:limit]
+    end = max(part.rfind(". "), part.rfind("; "))
+    if end > limit // 2:
+        return part[:end + 1]
+    return part[:part.rfind(" ")].rstrip(",;: ") + "…"
+
+
 def _pick(v, allowed: list[str], default: str) -> str:
     v = str(v or "").strip().lower()
     if v in allowed:
@@ -180,7 +195,7 @@ def clean_answers(a: dict, categories: list[str], item: dict) -> dict:
         desc = page if not _thin(page, item) else _safe(a.get("reason_nl"))
     return {
         "title": title[:150],
-        "description_nl": desc[:600],
+        "description_nl": short_text(desc, 600),
         "category": cat,
         "new_category": (_safe(new_cat)[:60] or None) if new_cat else None,
         "kind": _pick(a.get("kind"), KINDS, "other"),
@@ -190,7 +205,7 @@ def clean_answers(a: dict, categories: list[str], item: dict) -> dict:
         "junk": _pick(a.get("junk"), YN, "nee"),
         "topper": _pick(a.get("topper"), YN, "nee"),
         "fit": fit,
-        "reason_nl": _safe(a.get("reason_nl"))[:400],
+        "reason_nl": short_text(_safe(a.get("reason_nl")), 500),
     }
 
 
@@ -329,7 +344,7 @@ class Judge:
         a = self._chat(NOVELTY_SYSTEM, user, _NOVELTY_SCHEMA, "novelty", 200, ("adds",))
         if a is None:
             return None
-        return {"adds": _pick(a.get("adds"), YN, "ja"), "what_nl": _safe(a.get("what_nl"))[:300]}
+        return {"adds": _pick(a.get("adds"), YN, "ja"), "what_nl": short_text(_safe(a.get("what_nl")))}
 
 
 def _lms_path() -> str | None:

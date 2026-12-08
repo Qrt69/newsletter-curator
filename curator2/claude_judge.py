@@ -18,7 +18,7 @@ import anthropic
 import httpx
 
 from .config import Config
-from .judge import (KINDS, NOVELTY_SYSTEM, NOVELTY_USER, SYSTEM, USER, LLMUnavailable,
+from .judge import (KINDS, short_text, NOVELTY_SYSTEM, NOVELTY_USER, SYSTEM, USER, LLMUnavailable,
                     _NOVELTY_SCHEMA, _pick, _safe, _schema, category_lines, clean_answers, YN)
 
 log = logging.getLogger("curator2.claude")
@@ -235,7 +235,7 @@ class ClaudeJudge:
         self.calls += 1
         try:
             r = self.client.messages.create(
-                model=self.model, max_tokens=200, system=NOVELTY_SYSTEM,
+                model=self.model, max_tokens=400, system=NOVELTY_SYSTEM,
                 messages=[{"role": "user", "content": user}],
                 tools=[{"name": "novelty", "description": "Your verdict.", "input_schema": _NOVELTY_SCHEMA}],
                 tool_choice={"type": "tool", "name": "novelty"})
@@ -248,5 +248,5 @@ class ClaudeJudge:
         for block in r.content:
             if getattr(block, "type", "") == "tool_use" and isinstance(block.input, dict):
                 a = block.input
-                return {"adds": _pick(a.get("adds"), YN, "ja"), "what_nl": _safe(a.get("what_nl"))[:300]}
+                return {"adds": _pick(a.get("adds"), YN, "ja"), "what_nl": short_text(_safe(a.get("what_nl")))}
         return None
