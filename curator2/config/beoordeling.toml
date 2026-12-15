@@ -5,8 +5,10 @@
 # Pas gerust profiel, vragen of punten aan.
 
 profiel = """
-Kurt is een functionele ERP-consultant (Business Central, Dynamics 365 F&O, finance)
-die kleine technische experimenten doet met Python en AI.
+Kurt is functioneel consultant (finance, Business Central, Dynamics 365 F&O) en doet
+kleine technische experimenten met Python en AI. Zijn interesse in AI en data staat los
+van ERP: een item hoeft niets met ERP te maken te hebben om goed te passen, en "geen
+ERP-tool" of "geen functionele tool" is nooit een reden om iets lager te beoordelen.
 Interesse: AI-agents en workflows, Python-bibliotheken, DuckDB, RAG en kennisgrafen,
 lokale LLM's, machine learning en deep learning, grafentheorie, AI-codeertools,
 AI-productiviteitstools, PostgreSQL, statistiek, Obsidian en kennisbeheer.
