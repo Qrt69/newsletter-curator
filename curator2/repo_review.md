@@ -37,3 +37,11 @@ van de geplande taak "Curator repo-review".
 - Geen oordeel overschrijven dat Kurt zelf heeft aangepast.
 - Bij twijfel tussen houden en weg: houden.
 - Is de laptop of de vault niet bereikbaar, doe dan niets en meld dat kort.
+
+## Sinds 15 december 2026: ook de verworpen items
+
+De geplande taak loopt nu ook de Verworpen-lijsten van de afgelopen week na (niet de
+Notion-import). Ze zet niets aan, maar noemt in de review-notitie de items die volgens
+het profiel ten onrechte verworpen lijken, en een eventueel patroon met een voorstel voor
+het profiel in `beoordeling.toml`. Kurt vinkt zelf aan en beslist over het profiel.
+De volledige opdracht staat in de geplande taak "Curator repo-review".
