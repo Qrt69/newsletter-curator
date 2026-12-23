@@ -33,8 +33,12 @@ logger = logging.getLogger("pipeline.browser")
 # substack.com, list-manage.com (Mailchimp) and stackoverflow.email: their click-tracking
 # links answer plain HTTP clients with 403 (seen in the curator2 log, Dec 2026), so
 # they too can only be followed by a real browser.
+# The last group are Medium publications on their own domain: same paywall and the
+# same bot block as medium.com, but the hostname does not say "medium" (Dec 2026 log).
 BROWSER_DOMAINS = {"medium.com", "beehiiv.com", "substack.com", "list-manage.com",
-                   "stackoverflow.email"}
+                   "stackoverflow.email",
+                   "plainenglish.io", "towardsai.net", "gitconnected.com", "uxplanet.org",
+                   "generativeai.pub"}
 
 # Deadlines for a whole Playwright call, enforced from the calling thread.
 # Only page.goto() carries a timeout of its own (30s); new_context(), new_page(),

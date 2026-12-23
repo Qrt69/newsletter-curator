@@ -509,8 +509,10 @@ class ContentExtractor:
             resp.raise_for_status()
             html = resp.text
         except httpx.HTTPError as exc:
-            # Browser fallback for known domains
-            if self._browser and needs_browser(url):
+            # Browser fallback: for known domains, and for any site that refuses plain
+            # HTTP clients (401/403/429) - a real browser often gets through.
+            blocked = isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401, 403, 429)
+            if self._browser and (needs_browser(url) or blocked):
                 html, browser_error = self._browser.fetch_page(url)
                 if browser_error or not html:
                     return {
