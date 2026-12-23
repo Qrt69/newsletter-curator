@@ -14,7 +14,10 @@ _TRACKING = re.compile(
     r"sh|si|spm|__s|oly_enc_id|oly_anon_id|vero_id|wickedid|elqtrackid|rid|lid|"
     r"_bhiiv|_bhlid|bhcl_id|dub_id|shad|ck_subscriber_id|lctg|mkt_tok|_kx|ss_source|"
     r"ss_campaign_id|ss_email_id|hsCtaTracking|__hstc|__hssc|__hsfp|_gl|gad_source|"
-    r"gbraid|wbraid|msclkid|twclid|li_fat_id|rdt_cid|ttclid|ref_id|referrer)$",
+    r"gbraid|wbraid|msclkid|twclid|li_fat_id|rdt_cid|ttclid|ref_id|referrer|"
+    # beehiiv: a personal login token and the post the click came from (different in
+    # every mail, so the same page looked new each time; the token is also private)
+    r"jwt_token|last_resource_guid)$",
     re.I,
 )
 

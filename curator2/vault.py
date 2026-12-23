@@ -118,6 +118,10 @@ class Vault:
             if m:
                 k = m.group(1).strip()
                 keys.add(k)
+                # Re-normalize with today's rules, so a note saved before a tracking
+                # parameter was known still matches the same link arriving again.
+                if "?" in k:
+                    keys.add(normalize("https://" + k))
                 real = unwrap(k)
                 if real != k:  # older notes kept the tracking link as key
                     keys.add(normalize(real))
