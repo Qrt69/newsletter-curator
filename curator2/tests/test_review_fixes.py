@@ -166,9 +166,7 @@ def test_mail_with_unreadable_articles_is_held_back(cfg, tmp_path):
     state, judge, src, gh = make(cfg, tmp_path, llm, mails)
     r1 = go(cfg, state, judge, src, gh, today=date(2026, 10, 26))
     assert r1.counts["mails_overgeslagen"] == 1 and src.moved == []
-    go(cfg, state, judge, src, gh, today=date(2026, 10, 27))
-    assert src.moved == []
-    go(cfg, state, judge, src, gh, today=date(2026, 10, 28))   # third night: processed anyway
+    go(cfg, state, judge, src, gh, today=date(2026, 10, 27))   # second night: processed anyway
     assert src.moved == ["b1"]
 
 

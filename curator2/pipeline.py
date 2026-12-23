@@ -147,7 +147,8 @@ async def _run(cfg: Config, source, judge, state: State, vault: Vault, github, t
 
 
 _EXTRACT_FAILED = ("redirect_failed", "process_failed", "fetch_failed")
-MAIL_RETRIES = 3   # a mail whose articles cannot be read is held back this many nights
+MAIL_RETRIES = 2   # a mail whose articles cannot be read is held back one night (Dec 2026: the same
+                   # links failed three nights in a row, so waiting longer only delayed the mail)
 ITEM_RETRIES = 3   # an item the model cannot judge is retried this many nights
 
 

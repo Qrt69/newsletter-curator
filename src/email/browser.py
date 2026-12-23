@@ -30,7 +30,11 @@ from bs4 import BeautifulSoup
 logger = logging.getLogger("pipeline.browser")
 
 # Domains that need browser-based fetching
-BROWSER_DOMAINS = {"medium.com", "beehiiv.com"}
+# substack.com, list-manage.com (Mailchimp) and stackoverflow.email: their click-tracking
+# links answer plain HTTP clients with 403 (seen in the curator2 log, Dec 2026), so
+# they too can only be followed by a real browser.
+BROWSER_DOMAINS = {"medium.com", "beehiiv.com", "substack.com", "list-manage.com",
+                   "stackoverflow.email"}
 
 # Deadlines for a whole Playwright call, enforced from the calling thread.
 # Only page.goto() carries a timeout of its own (30s); new_context(), new_page(),
